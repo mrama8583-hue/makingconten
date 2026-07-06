@@ -1,0 +1,529 @@
+
+/* ||Reset  */
+*,*::after,*::before
+{
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+.Hero__h2,.questionMark__h2
+{
+  
+  display: block;
+max-width: 100%;
+height: auto;
+
+}
+/*VARIBALS*/
+:root{
+  /*||FONTS*/
+  --FF: "Nunito",sans-serif;
+  --FF-HEADINGS: "Segoe Script",cursive;
+  --FS: clamp(1rem,2.2vh,1.5rem);
+  --FS-PARAGRAH:clamp(1rem,2.2vh,1.5rem);
+  /*||COLORS*/
+  --BORDER-COLOR:rgb(0,0,0);
+--BG-COLOR: #325330  ;
+--BGCOLOR-FADE:#72a86f;
+--FONT-COLOR:#050401 ;
+--WHITE-COLOR:#F3F8F2 ;
+--IMG-BG:linear-gradient(to bottom,var(--BG-COLOR),var(--BGCOLOR-FADE));
+--BODY-BGCOLOR:#FFF;
+--HIGHLIGHT-COLOR:#F4A259 ;
+--LINK-COLOR:#F4A259;
+--LINK-HOVER:#F4A259;
+--LINK-ACTIVE:green;
+--HEADING-COLOR:#325330;
+
+  /*||BORDERS*/
+  --BORDERS: 1px solid var(--BORDER-COLOR);
+  --BORDER-RADIOUS:25%;
+  /*STANDARD PADDING*/
+--PADDING-TB:0.25em;
+--PADDING-SIDE:2.5%;
+/*STANDARD MARGIN*/
+--MARGIN:clamp(1em,2.5vh,1.5em);
+ /*SHADOWS*/
+ --SHADOW: 0px 0px 10px var(--BORDER-COLOR);
+}
+/*media*/ 
+ @media screen and (max-width:481px){
+  .header__h1{
+    display: none;
+  }
+ .footer__span-copyRight{
+      display: none;
+
+ }
+.questions__h2,.questions__h3{
+  width: 80%;
+
+}
+.main__questions{
+ width: 100%;
+ margin-right: 2em;
+}
+.choose-definitions__choices{
+  margin-right: 2em;
+}
+body{
+ 
+  font-size: clamp(0.5rem,2.2vh,1rem) ;
+}
+}
+ @media screen and (max-width:768px) and  (min-width:482px)
+ {
+  .header__h1{
+    display: none;
+  }
+ .footer__span-copyRight{
+      display: none;
+
+ }
+ body{
+  font-size: clamp(0.5rem,2.2vh,1rem) ;
+}
+  
+}
+ @media screen and (min-width:769px) and  (max-width:1024px)
+ {
+   body{
+  font-size: clamp(0.8rem,2.2vh,1.3rem) ;
+}
+}
+
+/*|| ultilty classes*/
+.offscreen
+{
+position: absolute;
+left: -10000px;
+}
+
+.nowrap{
+    white-space: nowrap;
+}
+.center{
+    text-align: center;
+}
+
+
+/*GENERAL STYLE*/
+html
+{
+scroll-behavior: smooth;
+font-size: var(--FS);
+min-height: 250%;
+    font-family: var(--FF);
+   background-image: var(--IMG-BG);
+    background-color: var(--BGCOLOR-FADE);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+body
+{
+
+  background-color: var(--BODY-BGCOLOR);
+      color: var(--FONT-COLOR);
+    min-height: 100vh;
+    max-width:80em;
+    
+       margin: 0 auto;
+          border-left: var(--BORDERS);
+    border-right: var(--BORDERS);
+    box-shadow: var(--SHADOW);
+
+}
+ h1,h2
+ {
+  font-family: var(--FF-HEADINGS);
+  letter-spacing: 0.2em;
+ }
+ h2,h3
+ {
+  text-align: center;
+   background-color: var(--HIGHLIGHT-COLOR);
+ min-height: 4vh;
+  }
+
+ p
+ {
+  margin: 2em 0;
+    line-height: 1.5;
+font-size: var(--FS-PARAGRAH);
+ }
+ a:any-link {
+  text-decoration: underline ;
+  color: var(--LINK-COLOR);
+  font-weight: bolder;
+  text-shadow: 0px 0px 1px black;
+
+ }
+ a:hover,a:focus-visible{
+    color:var(--LINK-HOVER);
+    filter: brightness(115%);
+
+}
+a:active{
+color:var(--LINK-ACTIVE);
+}
+ 
+ .questions__h3 a
+ {
+  color: var(--FONT-COLOR);
+ }
+
+ul{
+list-style-type: none;
+
+}
+ 
+ .main__artical{
+        width: 80%;
+        margin: 0 auto;
+        
+ }
+
+ /*table*/
+.definitions__contaziner{
+  display: grid;
+  place-content: center;
+}
+
+tr,td,th,table{
+  border-collapse: collapse;
+}
+tr,td,th{
+  padding: 1em;
+ border: var(--BORDERS);
+  
+}
+.table__definitions{
+  margin: 1em 2em 3em ;
+  
+}
+.table__definitions tr td a{
+  color: var(--FONT-COLOR);
+}
+
+ /*||MAIN*/
+
+ .QuestionMark__picture .questionMark__h2{
+       background-image: url("champanze5_2823x2006.jpg");
+     background-size: cover;
+     background-position:center ;
+     background-repeat: no-repeat;
+     text-align: center;
+color: var(--WHITE-COLOR);
+font-weight: bolder;
+letter-spacing: 0.5em;
+min-height: 35vh;
+ align-content: center;
+  position: relative;
+  z-index: 1;
+ font-size: 3rem;
+ box-shadow: var(--SHADOW) ;
+ text-shadow: 4px 4px 0px black;
+ 
+ margin: 2rem 0;
+ }
+
+  .QuestionMark__picture .questionMark__h2::before{
+     content: "";
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: rgba(0, 0, 0, 0.5); /* طبقة سوداء شفافة */
+  z-index: -1;
+  }
+
+ /*|| HEADER */
+ .header{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  background-color:white
+  
+ }
+ .header__nav{
+
+    background-color: var(--NAV-BGCOLOR);
+    border-bottom: var(--BORDERS);
+    font-weight: bold;
+    box-shadow: 0 6px 5px -5px var(--BORDER-COLOR);
+padding:0.5em 0;
+}
+ .header h1{
+  background-color: var(--FONT-COLOR);
+  color: white;
+    text-align: center;
+
+  align-content: center;
+ }
+ .header ul
+ {
+  display: flex;
+  justify-content: space-evenly;
+ }
+.Hero{
+  display: grid;
+ 
+
+}
+ .Hero .Hero__h2 {
+     background-image: url("champanze1_3255x3612.jpg");
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     padding: 30px;
+     background-color: rgba(0,0,0,0.8);
+     text-align: center;
+color: var(--WHITE-COLOR);
+font-weight: bolder;
+letter-spacing: 0.5em;
+min-height: 55vh;
+ align-content: center;
+  position: relative;
+  z-index: 1;
+ font-size: 2rem;
+ box-shadow: var(--SHADOW) ;
+ text-shadow: 4px 4px 0px black;
+ 
+ }
+ .Hero .Hero__h2::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: rgba(0, 0, 0, 0.5); /* طبقة سوداء شفافة */
+  z-index: -1;
+}
+
+/*||QUESTIONS*/
+
+.main__questions
+{
+  display: grid;
+ place-content: center;
+gap: 2em;
+
+}
+.questions__h2{
+  background-color: var(--FONT-COLOR);
+  color: var(--WHITE-COLOR);
+  padding: 2em;
+  margin-top: 2em;
+  margin-inline: auto;
+  width: 80%;
+}
+.questions__h3
+{
+ width: 80%;
+  margin-inline: auto;
+padding: 1em;
+
+}
+.phrasalVerbs__Match-definitions{
+  list-style-type: disc;
+display: grid;
+gap: 2em;
+place-content: center;
+
+}
+.phrasalVerbs__Match-definitions li a{
+color: var(--FONT-COLOR);
+}
+
+/*||quesiton list*/
+.choose_correct {
+ font-weight: bold;
+  list-style-position: inside;
+  display: grid;
+ 
+
+gap: 2em;
+margin-left:2em;
+margin-bottom: 2em;
+}
+.choices{
+  margin-left: 0;
+  list-style-type: lower-alpha;
+   margin-top: 1em;
+    display: flex;
+  flex-direction: column;
+gap:1em;
+justify-content: space-evenly;
+}
+.right_choice,.wrong_choice{
+  font-weight: bolder;
+}
+.right_choice:hover,.right_choice:focus{
+  color:green;
+}
+.right_choice:hover::after,.right_choice:focus::after{
+content: "✅";}
+.wrong_choice:hover{
+  color:red;
+}
+.wrong_choice:hover::after,.wrong_choice:focus::after
+{
+  content: "❌";
+}
+.phrasalV_pickUp:hover::after,.phrasalV_pickUp:focus::after{
+  content: " (Pick up)";
+  color: green;
+}
+.phrasalV_bringAbout:hover::after,.phrasalV_bringAbout:focus::after{
+  content: " (Bring about)";
+  color: green;
+}
+.phrasalV_pointOut:hover::after,.phrasalV_pointOut:focus::after{
+  content: " (Point out)";
+  color: green;
+}
+.phrasalV_makeOut:hover::after,.phrasalV_makeOut:focus::after{
+  content: " (Make out)";
+  color: green;
+}
+.phrasalV_wipeOut:hover::after,.phrasalV_wipeOut:focus::after{
+  content: " (Wipe out)";
+  color: green;
+}
+
+.phrasalV_getAcross:hover::after,.phrasalV_getAcross:focus::after{
+  content: " (get Across)";
+  color: green;
+}
+
+.phrasalV_spellOut:hover::after,.phrasalV_spellOut:focus::after{
+  content: " (Spell out)";
+  color: green;
+}
+.phrasalV_comeAcross:hover::after,.phrasalV_comeAcross:focus::after{
+  content: " (Come across)";
+  color: green;
+}
+.phrasalV_figureOut:hover::after,.phrasalV_figureOut:hover::after{
+  content: " (Figure out)";
+  color: green;
+}
+
+.phrasalV_takeIn:hover::after,.phrasalV_takeIn:focus::after{
+  content: " (Take in)";
+  color: green;
+}
+.phrasalVerbs__Match-definitions{
+  display: flex;
+  flex-direction: column;
+  gap:2em;
+align-items: center;
+}
+
+.word_one:hover::after
+{
+content: "(terrifed)";
+font-weight: bold;
+color: green;
+}
+.word_two:hover::after
+{
+content: "(astonished)";
+font-weight: bold;
+color: green;
+}
+.word_three:hover::after
+{
+content: "(exasperated)";
+font-weight: bold;
+color: green;
+}
+.word_four:hover::after
+{
+content: "(livid)";
+font-weight: bold;
+color: green;
+}
+.word_five:hover::after
+{
+content: "(tense)";
+font-weight: bold;
+color: green;
+}
+.word_six:hover::after
+{
+content: "(ecstatic)";
+font-weight: bold;
+color: green;
+}
+.word_seven:hover::after
+{
+content: "(bewildered)";
+font-weight: bold;
+color: green;
+}
+.word_eight:hover::after
+{
+content: "(devastated)";
+font-weight: bold;
+color: green;
+}
+
+.main__Ex_one .words{
+  
+  display: flex;
+  justify-content: space-evenly;
+  font-weight: bold;
+  border: var(--BORDERS);
+  flex-wrap: wrap;
+
+}
+
+.words li{
+padding: 0.5em;
+}
+.match__words{
+  list-style-position: inside;
+  list-style-type: disc;
+  display: grid;
+  place-content: center;
+ padding:2em;
+ gap:2em;
+}
+
+:target{
+  scroll-margin-top:300px ;
+    background-color: #fff3cd; /* لون مميز */
+    box-shadow: 0 0 10px #FFA500; /* توهج حوله */
+}
+/*help*/
+.main__help{
+  color: var(--FONT-COLOR);
+  border: var(--BORDERS);
+  box-shadow: var(--SHADOW);
+padding-left: 2em;
+
+}
+
+/*footer*/
+
+footer
+{
+  z-index: 2;
+  position: sticky;
+  bottom: 0;
+  background-color: black;
+  color: white;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+
+}
+.footer__goBack{
+  display: grid;
+  place-content: center;
+}
+.footer a{
+  color: white;
+  height: 50px;
+}
